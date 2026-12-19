@@ -1,0 +1,12 @@
+*
+!src
+!ui
+!migrations
+!package.json
+!package-lock.json
+!Cargo.toml
+!Cargo.lock
+!build.rs
+!index.html
+!tsconfig.json
+!vite.config.ts

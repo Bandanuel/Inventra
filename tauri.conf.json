@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Inventra",
+  "identifier": "local.inventra.client",
+  "version": "0.1.0",
+  "build": { "frontendDist": "dist", "beforeBuildCommand": "npm run build" },
+  "app": { "windows": [], "security": { "csp": null } },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "nsis": {
+        "languages": ["Russian", "English"],
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

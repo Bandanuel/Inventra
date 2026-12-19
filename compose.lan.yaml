@@ -1,0 +1,14 @@
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [server]
+    environment:
+      SERVER_IP: ${SERVER_IP:?Specify a private IP}
+    ports:
+      - "${SERVER_IP}:8443:8443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+volumes:
+  certificates: {}

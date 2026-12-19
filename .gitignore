@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+gen/
+*.db*
+.env
+backups/
+*.log
+*.inspect.ndjson
+*.pem
+*.key
+*.crt

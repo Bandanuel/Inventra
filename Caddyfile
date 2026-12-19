@@ -1,0 +1,7 @@
+{
+  auto_https disable_redirects
+}
+https://{$SERVER_IP}:8443 {
+  tls internal
+  reverse_proxy server:8787
+}

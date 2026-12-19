@@ -1,0 +1,29 @@
+name: inventra
+services:
+  database:
+    image: postgres:17-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: inventra
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run Start-Server.ps1 first}
+      POSTGRES_DB: inventra
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inventra -d inventra"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  server:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://inventra:${DB_PASSWORD}@database:5432/${DB_NAME:-inventra}
+      INVENTRA_BIND: 0.0.0.0:8787
+    ports:
+      - "127.0.0.1:8787:8787"
+volumes:
+  pgdata: {}
